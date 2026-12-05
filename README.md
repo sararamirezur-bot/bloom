@@ -1,2 +1,2 @@
-# Bloom-
+# Bloom
 Mi vida en equilibrio 🌷

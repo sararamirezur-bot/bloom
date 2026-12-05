@@ -116,7 +116,7 @@ function fitnessPanel(){let today=iso(new Date()),m=new Date(today+'T12:00:00');
 function calendarLink(){let d=val('gcDate'),t=val('gcTitle'),a=val('gcStart'),b=val('gcEnd');if(!d||!t||!a||!b||b<=a)return alert('Completa título, fecha y horario válido.');let stamp=x=>d.replaceAll('-','')+'T'+x.replace(':','')+'00';let q=new URLSearchParams({action:'TEMPLATE',text:t,dates:stamp(a)+'/'+stamp(b),ctz:'America/Bogota'});window.open('https://calendar.google.com/calendar/render?'+q,'_blank','noopener,noreferrer')}
 function connectionPanel(){return `<section><h2>Google Calendar · primer paso</h2><p>Abre un evento prellenado en Google Calendar, elige el calendario Bloom y configura allí el recordatorio antes de guardar. No hay sincronización automática todavía.</p><div class="toolbar"><input id="gcTitle" placeholder="Actividad"><input id="gcDate" type="date" value="${iso(new Date())}"><input id="gcStart" type="time" value="09:00"><input id="gcEnd" type="time" value="10:00"><button onclick="calendarLink()">Abrir en Google Calendar</button></div></section>`}
 
-const client=window.supabase?.createClient('https://rmmthjnfxdyczgewizj.supabase.co','sb_publishable_QQJZxqakiXHsrpMTdlImVw_jFxurgnb',{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
+const client=window.supabase?.createClient('https://rmmthjnfxdyczdgewizj.supabase.co','sb_publishable_QQJZxqakiXHsrpMTdlImVw_jFxurgnb',{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
 let cloudUser=null, revision=null, dirty=false, busy=false, timer=null;
 const statusCloud=(s)=>document.getElementById('cloudStatus').textContent=s;
 function emptyCloud(){return {tasks:[],habits:[],goals:[],shifts:[],modes:{},rate:85000}}
